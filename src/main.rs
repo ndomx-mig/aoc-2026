@@ -6,12 +6,10 @@ fn main() {
     let day = parse_day().unwrap();
     let input = read_input(day).unwrap();
 
-    let result = match day {
-        1 => day01::part1(&input),
+    match day {
+        1 => run_day(day01::part1, day01::part2, &input),
         _ => panic!("unavailable day"),
     };
-
-    println!("result = {}", result);
 }
 
 fn parse_day() -> Result<u8, ParseIntError> {
@@ -21,4 +19,9 @@ fn parse_day() -> Result<u8, ParseIntError> {
 
 fn read_input(day: u8) -> Result<String, Error> {
     std::fs::read_to_string(format!("inputs/day{:02}.txt", day))
+}
+
+fn run_day(part1: fn(&str) -> String, part2: fn(&str) -> String, input: &str) {
+    println!("part1= {}", part1(input));
+    println!("part2= {}", part2(input));
 }
