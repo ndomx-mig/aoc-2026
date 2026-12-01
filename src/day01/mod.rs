@@ -1,0 +1,42 @@
+use std::collections::HashMap;
+
+pub fn part1(input: &str) -> u32 {
+    let ids = parse_inputs(input);
+
+    let mut id_map: HashMap<u32, usize> = HashMap::new();
+    ids.iter().for_each(|id| {
+        match id_map.get(id) {
+            Some(&count) => id_map.insert(*id, count + 1),
+            _ => id_map.insert(*id, 1),
+        };
+    });
+
+    let mut pairs: Vec<(u32, usize)> = id_map.iter().map(|(&k, &v)| (k, v)).collect();
+    pairs.sort_by(|&a, &b| b.1.cmp(&a.1));
+
+    pairs[0].0 * pairs[1].0 * pairs[2].0
+}
+
+pub fn part2(input: &str) -> String {
+    input.to_string()
+}
+
+fn parse_inputs(input: &str) -> Vec<u32> {
+    input
+        .split('\n')
+        .into_iter()
+        .map(|line| line.trim().parse().unwrap())
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = include_str!("../../inputs/examples/day01.txt");
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), 186276);
+    }
+}
