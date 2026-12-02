@@ -6,7 +6,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026), written in
 
 [![Rust](https://img.shields.io/badge/Rust-2024_edition-orange?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Advent of Code](https://img.shields.io/badge/Advent_of_Code-2026-ffff66?labelColor=0f0f23)](https://adventofcode.com/2026)
-[![Update README ⭐](https://github.com/ndomx-mig/my-repo/actions/workflows/readme-stars.yml/badge.svg)](https://github.com/ndomx-mig/my-repo/actions/workflows/readme-stars.yml)
+[![Update README ⭐](https://github.com/ndomx-mig/aoc-2026/actions/workflows/readme-stars.yml/badge.svg)](https://github.com/ndomx-mig/aoc-2026/actions/workflows/readme-stars.yml)
 
 </div>
 
