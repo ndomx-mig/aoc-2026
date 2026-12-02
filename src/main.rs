@@ -1,6 +1,7 @@
 use std::{io::Error, num::ParseIntError};
 
 mod day01;
+mod day02;
 
 fn main() {
     let day = parse_day().unwrap();
@@ -8,6 +9,7 @@ fn main() {
 
     match day {
         1 => run_day(day01::part1, day01::part2, &input),
+        2 => run_day(day02::part1, day02::part2, &input),
         _ => panic!("unavailable day"),
     };
 }
