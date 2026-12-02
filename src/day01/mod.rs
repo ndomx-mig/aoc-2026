@@ -14,7 +14,8 @@ pub fn part1(input: &str) -> String {
     let mut pairs: Vec<(u32, usize)> = id_map.iter().map(|(&k, &v)| (k, v)).collect();
     pairs.sort_by(|&a, &b| b.1.cmp(&a.1));
 
-    (pairs[0].0 * pairs[1].0 * pairs[2].0).to_string()
+    let prod: u32 = pairs.get(0..3).unwrap().iter().map(|(k, _)| k).product();
+    prod.to_string()
 }
 
 pub fn part2(input: &str) -> String {
@@ -31,7 +32,8 @@ pub fn part2(input: &str) -> String {
     let mut pairs: Vec<(u32, usize)> = id_map.iter().map(|(&k, &v)| (k, v)).collect();
     pairs.sort_by(|&a, &b| a.1.cmp(&b.1));
 
-    (pairs[0].0 * pairs[1].0 * pairs[2].0).to_string()
+    let prod: u32 = pairs.get(0..3).unwrap().iter().map(|(k, _)| k).product();
+    prod.to_string()
 }
 
 fn parse_inputs(input: &str) -> Vec<u32> {
