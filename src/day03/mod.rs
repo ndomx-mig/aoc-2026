@@ -71,14 +71,24 @@ mod tests {
     const EXAMPLE_1SQ_B: &str = include_str!("../../inputs/examples/day03/1sq_b.txt");
     const EXAMPLE_1SQ_C: &str = include_str!("../../inputs/examples/day03/1sq_c.txt");
     const EXAMPLE_1SQ_D: &str = include_str!("../../inputs/examples/day03/1sq_d.txt");
+    const EXAMPLE_1SQ_E: &str = include_str!("../../inputs/examples/day03/1sq_e.txt");
+    const EXAMPLE_1SQ_F: &str = include_str!("../../inputs/examples/day03/1sq_f.txt");
+    const EXAMPLE_1SQ_G: &str = include_str!("../../inputs/examples/day03/1sq_g.txt");
 
     const EXAMPLE_2SQ_A: &str = include_str!("../../inputs/examples/day03/2sq_a.txt");
     const EXAMPLE_2SQ_B: &str = include_str!("../../inputs/examples/day03/2sq_b.txt");
     const EXAMPLE_2SQ_C: &str = include_str!("../../inputs/examples/day03/2sq_c.txt");
     const EXAMPLE_2SQ_D: &str = include_str!("../../inputs/examples/day03/2sq_d.txt");
 
-    const EXAMPLE_5SQ: &str = include_str!("../../inputs/examples/day03/5sq.txt");
+    const EXAMPLE_5SQ_A: &str = include_str!("../../inputs/examples/day03/5sq_a.txt");
+    const EXAMPLE_5SQ_B: &str = include_str!("../../inputs/examples/day03/5sq_b.txt");
+
+    const EXAMPLE_6SQ_A: &str = include_str!("../../inputs/examples/day03/6sq_a.txt");
+    const EXAMPLE_6SQ_B: &str = include_str!("../../inputs/examples/day03/6sq_b.txt");
+
     const EXAMPLE_30SQ: &str = include_str!("../../inputs/examples/day03/30sq.txt");
+
+    const EXAMPLE_196SQ: &str = include_str!("../../inputs/examples/day03/196sq.txt");
 
     #[test]
     fn part1_example_1sq_a() {
@@ -121,12 +131,47 @@ mod tests {
     }
 
     #[test]
-    fn part1_example_5sq() {
-        assert_eq!(part1(EXAMPLE_5SQ), "5");
+    fn part1_example_5sq_a() {
+        assert_eq!(part1(EXAMPLE_5SQ_A), "5");
     }
 
     #[test]
     fn part1_example_30sq() {
         assert_eq!(part1(EXAMPLE_30SQ), "30");
+    }
+
+    #[test]
+    fn part2_example_1sq_e() {
+        assert_eq!(part1(EXAMPLE_1SQ_E), "1");
+    }
+
+    #[test]
+    fn part2_example_1sq_f() {
+        assert_eq!(part1(EXAMPLE_1SQ_F), "1");
+    }
+
+    #[test]
+    fn part2_example_1sq_g() {
+        assert_eq!(part1(EXAMPLE_1SQ_G), "1");
+    }
+
+    #[test]
+    fn part2_example_5sq_b() {
+        assert_eq!(part1(EXAMPLE_5SQ_B), "5");
+    }
+
+    #[test]
+    fn part2_example_6sq_a() {
+        assert_eq!(part1(EXAMPLE_6SQ_A), "6");
+    }
+
+    #[test]
+    fn part2_example_6sq_b() {
+        assert_eq!(part1(EXAMPLE_6SQ_B), "6");
+    }
+
+    #[test]
+    fn part2_example_196sq() {
+        assert_eq!(part1(EXAMPLE_196SQ), "196");
     }
 }
