@@ -1,9 +1,66 @@
-pub fn part1(_input: &str) -> String {
-    String::new()
+use std::cmp::min;
+
+pub fn part1(input: &str) -> String {
+    let lines: Vec<&str> = input.lines().collect();
+
+    let rows = lines.len();
+    let cols = lines.first().map(|line| line.len()).unwrap_or(0);
+
+    let max_size = min(rows, cols) - 1;
+
+    let mut squares = 0usize;
+    for row in 0..rows {
+        for col in 0..cols {
+            for size in 1..=max_size {
+                let Some(square) = find_square(&lines, size, row, col) else {
+                    break;
+                };
+
+                square.iter().all(|&c| c == '#').then(|| {
+                    squares += 1;
+                });
+            }
+        }
+    }
+
+    squares.to_string()
 }
 
 pub fn part2(_input: &str) -> String {
     String::new()
+}
+
+fn find_square(
+    lines: &Vec<&str>,
+    size: usize,
+    start_row: usize,
+    start_col: usize,
+) -> Option<[char; 4]> {
+    let char_at: fn(&&str, usize) -> Option<char> = |s, idx| {
+        let as_chars: Vec<char> = s.chars().collect();
+        as_chars.get(idx).map(|&c| c)
+    };
+
+    let mapped_chars = [
+        lines
+            .get(start_row)
+            .and_then(|line| char_at(line, start_col)),
+        lines
+            .get(start_row)
+            .and_then(|line| char_at(line, start_col + size)),
+        lines
+            .get(start_row + size)
+            .and_then(|line| char_at(line, start_col)),
+        lines
+            .get(start_row + size)
+            .and_then(|line| char_at(line, start_col + size)),
+    ];
+
+    if mapped_chars.iter().any(|opt| opt.is_none()) {
+        return None;
+    }
+
+    Some(mapped_chars.map(|opt| opt.unwrap()))
 }
 
 #[cfg(test)]
