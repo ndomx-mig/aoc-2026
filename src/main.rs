@@ -7,6 +7,7 @@ mod day04;
 mod day05;
 mod day06;
 mod day07;
+mod day08;
 
 mod utils;
 
@@ -22,6 +23,7 @@ fn main() {
         5 => run_day(day05::part1, day05::part2, &input),
         6 => run_day(day06::part1, day06::part2, &input),
         7 => run_day(day07::part1, day07::part2, &input),
+        8 => run_day(day08::part1, day08::part2, &input),
         _ => panic!("unavailable day"),
     };
 }
