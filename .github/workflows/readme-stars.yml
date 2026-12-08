@@ -1,6 +1,8 @@
 name: Update README ⭐
 
 on:
+  push:
+    branches: [master]
   schedule:
     - cron: "51 */4 * * *" # Every 4 hours (AoC asks for no more than 1 request / 15 min)
   workflow_dispatch:
