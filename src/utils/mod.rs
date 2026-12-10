@@ -1,3 +1,5 @@
+pub mod direction;
+
 pub fn to_base(base10: u32, base: u32, length: usize) -> String {
     let mut result = String::new();
     let mut reminder = base10;
