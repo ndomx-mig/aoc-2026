@@ -15,37 +15,37 @@ pub fn find_candidates(neighbors: &HashMap<Direction, Tile>) -> Vec<Tile> {
     match horizontal_fit(neighbors) {
         PlacementResult::Candidate => result.push(Tile::Horizontal),
         PlacementResult::Required => return vec![Tile::Horizontal],
-        PlacementResult::Invalid => {},
+        PlacementResult::Invalid => {}
     }
 
     match vertical_fit(neighbors) {
         PlacementResult::Candidate => result.push(Tile::Vertical),
         PlacementResult::Required => return vec![Tile::Vertical],
-        PlacementResult::Invalid => {},
+        PlacementResult::Invalid => {}
     }
 
     match top_left_fit(neighbors) {
         PlacementResult::Candidate => result.push(Tile::TopLeft),
         PlacementResult::Required => return vec![Tile::TopLeft],
-        PlacementResult::Invalid => {},
+        PlacementResult::Invalid => {}
     }
 
     match top_right_fit(neighbors) {
         PlacementResult::Candidate => result.push(Tile::TopRight),
         PlacementResult::Required => return vec![Tile::TopRight],
-        PlacementResult::Invalid => {},
+        PlacementResult::Invalid => {}
     }
 
     match bottom_left_fit(neighbors) {
         PlacementResult::Candidate => result.push(Tile::BottomLeft),
         PlacementResult::Required => return vec![Tile::BottomLeft],
-        PlacementResult::Invalid => {},
+        PlacementResult::Invalid => {}
     }
 
     match bottom_right_fit(neighbors) {
         PlacementResult::Candidate => result.push(Tile::BottomRight),
         PlacementResult::Required => return vec![Tile::BottomRight],
-        PlacementResult::Invalid => {},
+        PlacementResult::Invalid => {}
     }
 
     result
@@ -60,16 +60,18 @@ fn horizontal_fit(neighbors: &HashMap<Direction, Tile>) -> PlacementResult {
         return PlacementResult::Invalid;
     };
 
-    if let Some(up) = neighbors.get(&Direction::Up) {
-        if up.connects_to(&Direction::Down) && up != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(up) = neighbors.get(&Direction::Up)
+        && up.connects_to(&Direction::Down)
+        && up != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
-    if let Some(down) = neighbors.get(&Direction::Down) {
-        if down.connects_to(&Direction::Up) && down != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(down) = neighbors.get(&Direction::Down)
+        && down.connects_to(&Direction::Up)
+        && down != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
     if !left.connects_to(&Direction::Right) {
@@ -96,16 +98,18 @@ fn vertical_fit(neighbors: &HashMap<Direction, Tile>) -> PlacementResult {
         return PlacementResult::Invalid;
     };
 
-    if let Some(left) = neighbors.get(&Direction::Left) {
-        if left.connects_to(&Direction::Right) && left != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(left) = neighbors.get(&Direction::Left)
+        && left.connects_to(&Direction::Right)
+        && left != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
-    if let Some(right) = neighbors.get(&Direction::Right) {
-        if right.connects_to(&Direction::Left) && right != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(right) = neighbors.get(&Direction::Right)
+        && right.connects_to(&Direction::Left)
+        && right != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
     if !up.connects_to(&Direction::Down) {
@@ -132,16 +136,18 @@ fn top_left_fit(neighbors: &HashMap<Direction, Tile>) -> PlacementResult {
         return PlacementResult::Invalid;
     };
 
-    if let Some(left) = neighbors.get(&Direction::Left) {
-        if left.connects_to(&Direction::Right) && left != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(left) = neighbors.get(&Direction::Left)
+        && left.connects_to(&Direction::Right)
+        && left != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
-    if let Some(up) = neighbors.get(&Direction::Up) {
-        if up.connects_to(&Direction::Down) && up != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(up) = neighbors.get(&Direction::Up)
+        && up.connects_to(&Direction::Down)
+        && up != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
     if !down.connects_to(&Direction::Up) {
@@ -168,16 +174,18 @@ fn top_right_fit(neighbors: &HashMap<Direction, Tile>) -> PlacementResult {
         return PlacementResult::Invalid;
     };
 
-    if let Some(right) = neighbors.get(&Direction::Right) {
-        if right.connects_to(&Direction::Left) && right != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(right) = neighbors.get(&Direction::Right)
+        && right.connects_to(&Direction::Left)
+        && right != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
-    if let Some(up) = neighbors.get(&Direction::Up) {
-        if up.connects_to(&Direction::Down) && up != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(up) = neighbors.get(&Direction::Up)
+        && up.connects_to(&Direction::Down)
+        && up != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
     if !left.connects_to(&Direction::Right) {
@@ -204,16 +212,18 @@ fn bottom_left_fit(neighbors: &HashMap<Direction, Tile>) -> PlacementResult {
         return PlacementResult::Invalid;
     };
 
-    if let Some(left) = neighbors.get(&Direction::Left) {
-        if left.connects_to(&Direction::Right) && left != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(left) = neighbors.get(&Direction::Left)
+        && left.connects_to(&Direction::Right)
+        && left != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
-    if let Some(down) = neighbors.get(&Direction::Down) {
-        if down.connects_to(&Direction::Up) && down != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(down) = neighbors.get(&Direction::Down)
+        && down.connects_to(&Direction::Up)
+        && down != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
     if !up.connects_to(&Direction::Down) {
@@ -240,16 +250,18 @@ fn bottom_right_fit(neighbors: &HashMap<Direction, Tile>) -> PlacementResult {
         return PlacementResult::Invalid;
     };
 
-    if let Some(down) = neighbors.get(&Direction::Down) {
-        if down.connects_to(&Direction::Up) && down != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(down) = neighbors.get(&Direction::Down)
+        && down.connects_to(&Direction::Up)
+        && down != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
-    if let Some(right) = neighbors.get(&Direction::Right) {
-        if right.connects_to(&Direction::Left) && right != &Tile::Unknown {
-            return PlacementResult::Invalid;
-        }
+    if let Some(right) = neighbors.get(&Direction::Right)
+        && right.connects_to(&Direction::Left)
+        && right != &Tile::Unknown
+    {
+        return PlacementResult::Invalid;
     }
 
     if !up.connects_to(&Direction::Down) {

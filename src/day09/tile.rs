@@ -26,7 +26,7 @@ impl Tile {
         }
     }
 
-    pub fn to_char(&self) -> char {
+    pub fn as_char(&self) -> char {
         match self {
             Tile::Unknown => '.',
             Tile::Block => '#',

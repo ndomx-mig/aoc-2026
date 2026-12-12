@@ -22,7 +22,7 @@ fn count_steps(input: &str) -> String {
     let steps: usize = as_chars
         .windows(2)
         .map(|window| {
-            let curr = window.get(0).unwrap();
+            let curr = window.first().unwrap();
             let next = window.get(1).unwrap();
 
             let from = WAYPOINTS.iter().position(|c| c == curr).unwrap();

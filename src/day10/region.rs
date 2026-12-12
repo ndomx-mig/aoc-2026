@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use crate::utils::{binary_tree::binary_tree::BinaryTree, index2d::Index2d};
+use crate::utils::{btree::binary_tree::BinaryTree, index2d::Index2d};
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum TileKind {
@@ -74,7 +74,7 @@ impl Region {
 
         if let Some(shelter) = shelter_opt {
             let leaves = btree.path_to(shelter);
-            return leaves.len().checked_sub(1).unwrap_or(0);
+            return leaves.len().saturating_sub(1);
         }
 
         0
@@ -96,11 +96,10 @@ impl Region {
 
         self.paths
             .iter()
-            .filter_map(|p| {
-                (!visited.contains(p) && Index2d::dist2(&start, p) == 1).then(|| RegionTile {
-                    location: *p,
-                    kind: TileKind::Path,
-                })
+            .filter(|p| !visited.contains(p) && Index2d::dist2(&start, p) == 1)
+            .map(|p| RegionTile {
+                location: *p,
+                kind: TileKind::Path,
             })
             .collect()
     }

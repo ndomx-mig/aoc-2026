@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 #[derive(Debug, Clone, Copy)]
 pub struct Coordinate {
     pub x: i32,
@@ -16,14 +18,16 @@ impl Coordinate {
         a.plus(b).div(2)
     }
 
-    pub fn to_string(&self) -> String {
-        format!("{},{}", self.x, self.y)
-    }
-
     fn div(&self, scalar: i32) -> Self {
         Self {
             x: self.x / scalar,
             y: self.y / scalar,
         }
+    }
+}
+
+impl Display for Coordinate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{},{}", self.x, self.y)
     }
 }

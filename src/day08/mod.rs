@@ -6,7 +6,7 @@ pub fn part1(input: &str) -> String {
         let range = index..(2 * index + 1);
         let sub: String = seed.get(range).unwrap().chars().rev().collect();
 
-        seed.extend(sub.chars());
+        seed.push_str(&sub);
         index += 1;
     }
 
@@ -14,8 +14,8 @@ pub fn part1(input: &str) -> String {
 }
 
 pub fn part2(input: &str) -> String {
-    let (mut seed, fstart, length) = parse_input(input);
-    let start = fstart + 100_000_000_000_000;
+    let (mut _seed, fstart, _length) = parse_input(input);
+    let _start = fstart + 100_000_000_000_000;
 
     String::new()
 }
@@ -31,7 +31,7 @@ fn parse_input(input: &str) -> (String, usize, usize) {
     )
 }
 
-fn read_password(seed: &String, start: usize, length: usize) -> Option<&str> {
+fn read_password(seed: &str, start: usize, length: usize) -> Option<&str> {
     let range = start..(start + length);
     seed.get(range)
 }

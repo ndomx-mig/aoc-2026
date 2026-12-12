@@ -5,7 +5,7 @@ pub fn part1(input: &str) -> String {
         .iter()
         .map(|line| {
             let filtered = line.replace("?", "");
-            let pattern = find_pattern(filtered.chars().collect(), &line.to_string());
+            let pattern = find_pattern(filtered.chars().collect(), line);
 
             pattern.map(|s| s.len()).unwrap_or_default()
         })
@@ -23,7 +23,7 @@ pub fn part2(input: &str) -> String {
     String::new()
 }
 
-fn to_base(base10: usize, symbols: &Vec<char>, length: usize) -> String {
+fn to_base(base10: usize, symbols: &[char], length: usize) -> String {
     let base = symbols.len();
 
     let mut result = Vec::new();
@@ -31,7 +31,7 @@ fn to_base(base10: usize, symbols: &Vec<char>, length: usize) -> String {
 
     while reminder > 0 {
         result.push(symbols[reminder % base]);
-        reminder = reminder / base;
+        reminder /= base;
     }
 
     while result.len() < length {
@@ -41,7 +41,7 @@ fn to_base(base10: usize, symbols: &Vec<char>, length: usize) -> String {
     result.iter().rev().collect()
 }
 
-fn find_pattern(symbols: Vec<char>, target: &String) -> Option<String> {
+fn find_pattern(symbols: Vec<char>, target: &str) -> Option<String> {
     let base = symbols.len();
     if base == 0 {
         return Some("_".to_string());
@@ -62,7 +62,7 @@ fn find_pattern(symbols: Vec<char>, target: &String) -> Option<String> {
     None
 }
 
-fn evaluate_pattern(pattern: &String, target: &String) -> bool {
+fn evaluate_pattern(pattern: &str, target: &str) -> bool {
     let mut cycle_iter = pattern.chars().cycle();
     for c in target.chars() {
         let next = cycle_iter.next().unwrap_or('_');

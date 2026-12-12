@@ -21,7 +21,10 @@ pub fn part1(input: &str) -> String {
 
     let steps = vertices.len().isqrt() / 2;
 
-    let mut current = vertices.iter().find_map(|(key, val)| (val.len() == 2).then_some(*key)).unwrap();
+    let mut current = vertices
+        .iter()
+        .find_map(|(key, val)| (val.len() == 2).then_some(*key))
+        .unwrap();
 
     let mut next: u32;
     let mut visited: HashSet<u32> = HashSet::new();
@@ -59,7 +62,7 @@ fn find_diagonal(vertices: &VertexRecord, start: u32, forbidden: &HashSet<u32>) 
     let neighbors = vertices[next].clone();
     neighbors
         .iter()
-        .filter_map(|&n| (n != start && vertices[&n].contains(&anchor)).then_some(n))
+        .filter_map(|&n| (n != start && vertices[&n].contains(anchor)).then_some(n))
         .collect::<Vec<u32>>()[0]
 }
 

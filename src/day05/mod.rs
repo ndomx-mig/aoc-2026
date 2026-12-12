@@ -1,6 +1,4 @@
-use std::{
-    collections::{HashSet, VecDeque},
-};
+use std::collections::{HashSet, VecDeque};
 
 use crate::{day05::operation::Operation, utils::to_symbols};
 
@@ -26,7 +24,7 @@ pub fn part2(input: &str) -> String {
     let mut to_visit = VecDeque::from([0u32]);
 
     while let Some(next) = to_visit.pop_front() {
-        let result= apply_ops(next, &ops);
+        let result = apply_ops(next, &ops);
         for val in result {
             if visited.insert(val) {
                 to_visit.push_back(val);
@@ -67,12 +65,12 @@ fn parse_operations(input: &str) -> Vec<Operation> {
     result
 }
 
-fn evaluate_ops(index: usize, ops: &Vec<Operation>) -> u32 {
+fn evaluate_ops(index: usize, ops: &[Operation]) -> u32 {
     let as_ops = to_symbols(index as u32, ops, 3);
     as_ops.iter().fold(0, |acc, op| op.apply(acc))
 }
 
-fn apply_ops(n: u32, ops: &Vec<Operation>) -> HashSet<u32> {
+fn apply_ops(n: u32, ops: &[Operation]) -> HashSet<u32> {
     HashSet::from_iter(ops.iter().map(|op| op.apply(n)).filter(|&val| val < 10_000))
 }
 

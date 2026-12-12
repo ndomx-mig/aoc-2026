@@ -1,6 +1,6 @@
 use std::fmt::Debug;
 
-use crate::utils::binary_tree::leaf::Leaf;
+use crate::utils::btree::leaf::Leaf;
 
 pub struct BinaryTree<T: Clone + Debug> {
     pub leaves: Vec<Leaf<T>>,
@@ -31,7 +31,7 @@ where
         let leaf = Leaf {
             parent: Some(parent_idx),
             children: Vec::new(),
-            index: new_idx,
+            _index: new_idx,
             data,
         };
 
@@ -43,11 +43,11 @@ where
         new_idx
     }
 
-    pub fn print(&self) {
-        self.print_from("", 0, false);
+    pub fn _print(&self) {
+        self._print_from("", 0, false);
     }
 
-    fn print_from(&self, prefix: &str, index: usize, is_last: bool) {
+    fn _print_from(&self, prefix: &str, index: usize, is_last: bool) {
         let leaf = &self.leaves[index];
 
         println!(
@@ -60,7 +60,7 @@ where
         for (i, next) in leaf.children.iter().enumerate() {
             let last = i == leaf.children.len() - 1;
 
-            self.print_from(
+            self._print_from(
                 &format!("{}{}", prefix, if is_last { "    " } else { "│   " }),
                 *next,
                 last,

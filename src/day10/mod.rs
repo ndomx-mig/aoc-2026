@@ -21,7 +21,7 @@ fn parse_input(input: &str) -> Vec<Region> {
 
     let mut start = 0usize;
     for (row, line) in input.lines().enumerate() {
-        if line.len() == 0 {
+        if line.is_empty() {
             let region_raw = input
                 .lines()
                 .skip(start)

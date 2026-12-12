@@ -53,7 +53,7 @@ fn find_square(
 ) -> Option<[char; 4]> {
     let char_at: fn(&&str, usize) -> Option<char> = |s, idx| {
         let as_chars: Vec<char> = s.chars().collect();
-        as_chars.get(idx).map(|&c| c)
+        as_chars.get(idx).copied()
     };
 
     let mapped_chars = [
@@ -128,22 +128,18 @@ fn find_square_from_pair(
     col_size: usize,
 ) -> Option<[usize; 4]> {
     let mut offset = distance(p0, p1);
+    
     offset = rotate90(offset);
-
-    let Some(p2) = find_offset(trees, p1, offset) else {
-        return None;
-    };
+    let p2 = find_offset(trees, p1, offset)?;
 
     offset = rotate90(offset);
-    let Some(p3) = find_offset(trees, p2, offset) else {
-        return None;
-    };
+    let p3 = find_offset(trees, p2, offset)?;
 
     let i0 = pos2idx(p0, col_size);
     let i1 = pos2idx(p1, col_size);
     let i2 = pos2idx(p2, col_size);
     let i3 = pos2idx(p3, col_size);
-    
+
     Some([i0, i1, i2, i3])
 }
 

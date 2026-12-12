@@ -7,7 +7,7 @@ pub struct Index2d {
 }
 
 impl Index2d {
-    pub fn plus(&self, other: Self) -> Self {
+    pub fn _plus(&self, other: Self) -> Self {
         Self {
             row: self.row + other.row,
             col: self.col + other.col,
@@ -21,7 +21,7 @@ impl Index2d {
         (dc.pow(2) + dr.pow(2)) as usize
     }
 
-    pub fn move_to(&self, dir: Direction, bounds: Option<Self>) -> Option<Self> {
+    pub fn _move_to(&self, dir: Direction, bounds: Option<Self>) -> Option<Self> {
         let mut row_opt = Some(self.row);
         let mut col_opt = Some(self.col);
 

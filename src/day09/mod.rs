@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 
 use crate::{
-    day09::tile::{PlacedTile, Tile}, utils::{direction::Direction, grid::Grid},
+    day09::tile::{PlacedTile, Tile},
+    utils::{direction::Direction, grid::Grid},
 };
 
 mod placements;
@@ -25,7 +26,7 @@ fn update_grid(grid: &mut Grid, tile: PlacedTile) -> bool {
         return false;
     }
 
-    let data = Tile::to_char(&tile.cell);
+    let data = Tile::as_char(&tile.cell);
 
     grid.data[tile.row][tile.col] = data;
     true
@@ -34,7 +35,7 @@ fn update_grid(grid: &mut Grid, tile: PlacedTile) -> bool {
 fn infer_traces(grid: &mut Grid) {
     let mut findings = 1usize;
     while findings > 0 {
-        let updates = check_grid(&grid);
+        let updates = check_grid(grid);
         findings = updates.len();
 
         for update in updates {
@@ -49,7 +50,7 @@ fn calculate_cost(grid: &Grid) -> u64 {
     for (row, rdata) in grid.data.iter().enumerate() {
         for (col, cdata) in rdata.iter().enumerate() {
             let pos_factor = (1 + row + 1000 * col) as u64;
-            result += Tile::from(cdata.clone()).cost() * pos_factor;
+            result += Tile::from(*cdata).cost() * pos_factor;
         }
     }
 

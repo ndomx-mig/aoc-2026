@@ -5,7 +5,7 @@ where
 {
     pub parent: Option<usize>,
     pub children: Vec<usize>,
-    pub index: usize,
+    pub _index: usize,
     pub data: T,
 }
 
@@ -18,7 +18,7 @@ where
             parent: None,
             children: vec![],
             data,
-            index: 0,
+            _index: 0,
         }
     }
 }

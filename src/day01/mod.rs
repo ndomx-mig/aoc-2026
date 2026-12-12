@@ -39,7 +39,6 @@ pub fn part2(input: &str) -> String {
 fn parse_inputs(input: &str) -> Vec<u32> {
     input
         .split('\n')
-        .into_iter()
         .map(|line| line.trim().parse().unwrap())
         .collect()
 }
