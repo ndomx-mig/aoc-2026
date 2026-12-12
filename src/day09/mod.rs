@@ -1,14 +1,9 @@
 use std::collections::HashMap;
 
 use crate::{
-    day09::{
-        grid::Grid,
-        tile::{PlacedTile, Tile},
-    },
-    utils::direction::Direction,
+    day09::tile::{PlacedTile, Tile}, utils::{direction::Direction, grid::Grid},
 };
 
-mod grid;
 mod placements;
 mod tile;
 
@@ -25,6 +20,17 @@ pub fn part2(_input: &str) -> String {
     String::new()
 }
 
+fn update_grid(grid: &mut Grid, tile: PlacedTile) -> bool {
+    if tile.row >= grid.rows || tile.col >= grid.cols {
+        return false;
+    }
+
+    let data = Tile::to_char(&tile.cell);
+
+    grid.data[tile.row][tile.col] = data;
+    true
+}
+
 fn infer_traces(grid: &mut Grid) {
     let mut findings = 1usize;
     while findings > 0 {
@@ -32,7 +38,7 @@ fn infer_traces(grid: &mut Grid) {
         findings = updates.len();
 
         for update in updates {
-            grid.set(update);
+            update_grid(grid, update);
         }
     }
 }

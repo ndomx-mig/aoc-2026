@@ -1,4 +1,4 @@
-use crate::{day09::tile::{PlacedTile, Tile}, utils::direction::Direction};
+use crate::utils::direction::Direction;
 
 #[derive(Debug)]
 pub struct Grid {
@@ -52,17 +52,6 @@ impl Grid {
                 self.get(row, next_col)
             }
         }
-    }
-
-    pub fn set(&mut self, tile: PlacedTile) -> bool {
-        if tile.row >= self.rows || tile.col >= self.cols {
-            return false;
-        }
-
-        let data = Tile::to_char(&tile.cell);
-
-        self.data[tile.row][tile.col] = data;
-        true
     }
 
     pub fn print(&self) {
